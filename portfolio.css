@@ -21,7 +21,7 @@ body {
   margin:0;
   background:radial-gradient(ellipse 65% 540px at 70% 0, #2a201685, transparent), var(--night);
   color:var(--cream);
-  font-family:"Segoe UI",Arial,sans-serif;
+  font-family:"DM Sans","Segoe UI",Arial,sans-serif;
 }
 ::selection {color:var(--ink);background:var(--light)}
 a,button {color:inherit;cursor:pointer}
@@ -42,13 +42,24 @@ nav a:last-child:hover {background:var(--raised);border-color:var(--amber)}
 p {line-height:1.62;margin:14px 0;color:var(--text);font-size:15px}
 h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 
-/* Keep the name and face on the same scale as the cover changes width. */
 @font-face {
-  font-family:Montserrat;
-  src:url("fonts/montserrat-900-latin.woff2") format("woff2");
-  font-weight:900;
+  font-family:Anton;
+  src:url("fonts/anton/latin.woff2") format("woff2");
   font-display:swap;
 }
+@font-face {
+  font-family:"DM Sans";
+  src:url("fonts/dmsans/latin.woff2") format("woff2");
+  font-weight:400 800;
+  font-display:swap;
+}
+/* Match the condensed heading width while Anton loads. */
+@font-face {
+  font-family:"Display Fallback";
+  src:local("Arial Bold"),local("Roboto Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");
+  size-adjust:66%;
+}
+/* Keep the name and face on the same scale as the cover changes width. */
 .hero {
   container-type:inline-size;
   overflow:hidden;
@@ -75,22 +86,39 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 }
 .eyebrow svg {width:54px;height:20px;color:var(--amber)}
 .hero h1 {
-  position:absolute;inset:13cqw 0 auto;
+  position:absolute;inset:11.7cqw 0 auto;
   margin:0;text-transform:uppercase;
   display:grid;grid-template-columns:44.5% 33.5%;column-gap:22%;
-  font:900 5.4cqw/1 Montserrat,"Arial Black",Arial,sans-serif;
-  letter-spacing:-.018em;
-  text-shadow:0 3px 22px #14090052;
+  font:400 7.8cqw/1 Anton,"Display Fallback",sans-serif;
+  letter-spacing:.025em;
 }
-.hero h1 span:first-child {text-align:right}
-.hero h1 span:last-child {text-align:left}
+.hero h1 span {
+  --base:var(--cream);
+  --edge-light:#ffcd8a;
+  --start:inset(0 0 0 100%);
+  color:var(--base);
+  justify-self:end;
+  padding-block:.08em;
+}
+.hero h1 span:last-child {
+  --base:#ffbe71;
+  --edge-light:#fff4d6;
+  --start:inset(0 100% 0 0);
+  justify-self:start;
+}
+@supports (background-clip:text) {
+  .hero h1 span {
+    background:linear-gradient(108deg,var(--base) 34%,var(--edge-light) 50%,var(--base) 66%) 100% 50% / 320% 100%;
+    background-clip:text;color:transparent;
+  }
+}
 .role {
-  font-size:clamp(18px,2.35cqw,27px);font-weight:650;letter-spacing:-.025em;
+  font-size:clamp(18px,2.35cqw,27px);font-weight:700;letter-spacing:-.018em;
   line-height:1.4;display:flex;gap:.65em;align-items:center;justify-content:center;
   text-shadow:0 2px 9px #000;
 }
 .role i {width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px #ff982f}
-.hero p {font-size:clamp(15px,1.55cqw,17px);max-width:55ch;margin:10px auto 23px;line-height:1.55;color:#ecdfcf;text-wrap:balance;text-shadow:0 1px 5px black}
+.hero p {font-size:clamp(15px,1.55cqw,17px);max-width:50ch;margin:10px auto 23px;line-height:1.55;color:#ecdfcf;text-wrap:balance;text-shadow:0 1px 5px black}
 .actions {display:flex;justify-content:center;gap:25px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}
 .cta {
   display:inline-flex;align-items:center;gap:18px;padding:13px 21px;border-radius:8px;
@@ -192,7 +220,7 @@ dialog::backdrop {background:#090705d1}
   .portrait {object-position:center top}
   .eyebrow {font-size:clamp(8px,1.5cqw,10px);letter-spacing:1px}
   .eyebrow svg {width:5cqw}
-  .hero h1 {top:17cqw}
+  .hero h1 {top:15cqw}
   .role {gap:.47em;font-size:clamp(13px,4cqw,19px)}
   .hero p {font-size:15px;margin:12px auto 20px;line-height:1.5}
   .actions {gap:14px;font-size:13px}
@@ -205,10 +233,11 @@ dialog::backdrop {background:#090705d1}
   .metrics strong {font-size:17px}
 }
 @media (max-width:560px) {
-  .scene {padding-top:80%;padding-inline:3%}
+  .scene {padding-top:92%;padding-inline:3%}
   .portrait {width:100%;left:0;height:min(100%,120cqw);mask-image:linear-gradient(black 58%,transparent)}
   .scene::before {background:linear-gradient(transparent 38cqw,#120e0bd9 91cqw,#110e0c)}
-  .hero h1 {top:54cqw;font-size:11.5cqw;display:flex;flex-direction:column;align-items:center;gap:0}
+  .hero h1 {top:54cqw;font-size:15.5cqw;line-height:.93;display:flex;flex-direction:column;align-items:center;gap:0}
+  .hero h1 span, .hero h1 span:last-child {--start:inset(100% 0 0 0)}
   .eyebrow {left:5%;top:5cqw;font-size:8px;letter-spacing:1px;gap:5px}
   .eyebrow svg {width:24px}
 }
@@ -218,22 +247,24 @@ dialog::backdrop {background:#090705d1}
   .article td,.article th {padding:6px}
   .article table {font-size:13px}
 }
-@media (max-width:375px) {
+@media (max-width:405px) {
   .actions {gap:10px;font-size:12px}
   .cta {padding:10px}
+}
+@media (max-width:375px) {
   .role {gap:.4em;font-size:12px}
   .choices button {font-size:11px}
   .bits {gap:2px}
   nav {gap:8px}
   nav a:last-child {padding:9px 10px}
 }
+@media (forced-colors:active) {
+  .hero h1 span {color:CanvasText;background:none}
+}
 @media (prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
   .card,button,.cta {transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
   .card:hover {transform:translateY(-2px)}
-}
-
-@media (prefers-reduced-motion:no-preference) {
   @keyframes rise {
     from {opacity:0;transform:translateY(11px)}
     to {opacity:1;transform:translateY(0)}
@@ -248,17 +279,27 @@ dialog::backdrop {background:#090705d1}
   }
   @keyframes appear {from {opacity:0}to {opacity:1}}
   .eyebrow svg path {stroke-dasharray:180;animation:pulse-draw 1.15s ease-out both}
-  .portrait {animation:appear .7s ease-out both}
-  @keyframes slide-in {
-    from {opacity:0;transform:translateX(var(--offset))}
-    to {opacity:1;transform:translateX(0)}
+  @keyframes reveal-name {
+    from {clip-path:var(--start);transform:translateY(.13em)}
+    to {clip-path:inset(0);transform:translateY(0)}
   }
-  .hero h1 span {--offset:-.45em;animation:slide-in .64s cubic-bezier(.2,.75,.15,1) .09s backwards}
-  .hero h1 span:last-child {--offset:.45em}
+  @keyframes glint {
+    from {background-position:100% 50%}
+    to {background-position:0% 50%}
+  }
+  .hero h1 span {
+    animation:reveal-name .8s cubic-bezier(.2,.72,.16,1) .08s backwards,
+              glint 1.15s ease-in-out .68s;
+  }
+  .hero h1 span:last-child {animation-delay:.15s,1.04s}
+  @media (hover:hover) {
+    .hero h1 span {transition:background-position .75s ease}
+    .hero h1:hover span {background-position:0% 50%}
+  }
   .role,.hero p,.actions {animation:rise .55s ease-out backwards}
-  .role {animation-delay:.1s}
-  .hero p {animation-delay:.18s}
-  .actions {animation-delay:.25s}
+  .role {animation-delay:.28s}
+  .hero p {animation-delay:.36s}
+  .actions {animation-delay:.44s}
   #replay svg {transition:transform .45s}
   #replay:hover svg {transform:rotate(-50deg)}
   .actions svg {transition:transform .2s}

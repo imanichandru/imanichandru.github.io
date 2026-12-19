@@ -13,6 +13,7 @@
   const title = document.getElementById('phase');
   const note = document.getElementById('trace-note');
   const replay = document.getElementById('replay');
+  let firstView;
   let frame;
   let activePhase = -1;
 
@@ -30,6 +31,7 @@
   }
 
   function play() {
+    firstView?.disconnect();
     cancelAnimationFrame(frame);
     if (motion.matches) {
       draw(4);
@@ -47,7 +49,15 @@
 
   replay.addEventListener('click', play);
   motion.addEventListener('change', play);
-  play();
+  // On short screens, save the first transfer for when the waveform is in view.
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    firstView = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.intersectionRatio >= 0.5)) play();
+    }, {threshold:0.5});
+    firstView.observe(document.querySelector('.timing'));
+  } else {
+    play();
+  }
 
   // Stagger the items created by each filter or fault selection.
   for (const id of ['grid', 'bits']) {

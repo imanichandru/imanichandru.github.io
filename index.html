@@ -5,8 +5,9 @@
 <meta name="theme-color" content="#0d0c0a">
 <link rel="icon" href="mark.svg">
 <title>Manikandan Chandru · Digital design portfolio</title>
-<link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-900-latin.woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=146c9559f3">
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton/latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/dmsans/latin.woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=dce8e432ed">
 <style>
 /* Keep the timing diagram bounds with its markup across stylesheet upgrades. */
 .trace {
@@ -155,5 +156,5 @@ $('close').onclick=()=>{history.replaceState(null,'',location.href.split('#')[0]
 $('back').onclick=()=>{const path=$('path').textContent;let dir=path.slice(0,Math.max(0,path.lastIndexOf('/')));if(path==='README.md')$('close').click();else if(path.endsWith('/README.md'))location.hash='README.md';else location.hash=Object.hasOwn(data,dir+'/README.md')?dir+'/README.md':(dir||'README.md')};
 $('dialog').oncancel=e=>{e.preventDefault();$('close').click()};window.onhashchange=render;render();
 </script>
-<script src="motion.js?v=ad9900af99"></script>
+<script src="motion.js?v=450441b0b5"></script>
 </body></html>
