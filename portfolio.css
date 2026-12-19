@@ -42,27 +42,56 @@ nav a:last-child:hover {background:var(--raised);border-color:var(--amber)}
 p {line-height:1.62;margin:14px 0;color:var(--text);font-size:15px}
 h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 
-/* Cover */
+/* Keep the name and face on the same scale as the cover changes width. */
+@font-face {
+  font-family:Montserrat;
+  src:url("fonts/montserrat-900-latin.woff2") format("woff2");
+  font-weight:900;
+  font-display:swap;
+}
 .hero {
-  isolation:isolate;position:relative;overflow:hidden;
+  container-type:inline-size;
+  overflow:hidden;
   border-radius:22px;background:var(--surface);
   border:1px solid #4a3726;
 }
-.portrait {position:absolute;z-index:-2;right:0;top:0;width:51%;height:100%;object-fit:cover;object-position:50% 26%}
-.hero::before {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(ellipse 47% 95% at 0 0,#cb8e5714,transparent),
-    linear-gradient(90deg, var(--surface) 49%, #171310dc 52%, #1713105c 60%, transparent 68%);
+.scene {
+  position:relative;isolation:isolate;overflow:hidden;
+  text-align:center;padding:30% 4% 36px;
+  background:radial-gradient(ellipse 65% 74% at 44% 30%,#623718 0%,#2d1e15 52%,#120f0d 100%);
 }
-.hero section {padding:clamp(40px,4.1vw,60px) 5.4%;position:relative}
-.eyebrow {display:flex;align-items:center;gap:16px;color:var(--light);letter-spacing:2.5px}
-.eyebrow svg {width:68px;height:21px;color:var(--amber)}
-h1 {font-size:clamp(48px,6.1vw,81px);font-weight:700;letter-spacing:-.055em;line-height:1.07;margin:19px 0 12px}
-h1 span {color:var(--amber);text-shadow:0 0 22px #ff8c1e66}
-.role {font-size:clamp(16px,1.53vw,21px);font-weight:500;line-height:1.5;display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
-.role i {width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px #ff982f99}
-.hero p {font-size:clamp(15px,1.28vw,17px);max-width:min(49%,445px);margin:17px 0 25px;line-height:1.6}
-.actions {display:flex;gap:25px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}
+.portrait {
+  position:absolute;z-index:-2;left:13.5%;top:0;width:56%;height:min(100%,69cqw);
+  object-fit:cover;object-position:center 16%;
+  mask-image:linear-gradient(90deg,transparent,#000 24% 76%,transparent);
+}
+.scene::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#110e0c 0%,#110e0cdd 14%,#110e0c7d 35%,transparent 56%);
+}
+.eyebrow {
+  display:flex;align-items:center;gap:14px;color:var(--light);letter-spacing:2.5px;
+  position:absolute;top:8%;left:4.5%;
+}
+.eyebrow svg {width:54px;height:20px;color:var(--amber)}
+.hero h1 {
+  position:absolute;inset:11cqw 0 auto;
+  margin:0;text-transform:uppercase;
+  display:grid;grid-template-columns:30.5% 47.5%;column-gap:22%;
+  font:900 9.25cqw/1 Montserrat,"Arial Black",Arial,sans-serif;
+  letter-spacing:-.018em;
+  text-shadow:0 3px 22px #14090052;
+}
+.hero h1 span:first-child {text-align:right}
+.hero h1 span:last-child {text-align:left}
+.role {
+  font-size:clamp(18px,2.35cqw,27px);font-weight:650;letter-spacing:-.025em;
+  line-height:1.4;display:flex;gap:.65em;align-items:center;justify-content:center;
+  text-shadow:0 2px 9px #000;
+}
+.role i {width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px #ff982f}
+.hero p {font-size:clamp(15px,1.55cqw,17px);max-width:55ch;margin:10px auto 23px;line-height:1.55;color:#ecdfcf;text-wrap:balance;text-shadow:0 1px 5px black}
+.actions {display:flex;justify-content:center;gap:25px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}
 .cta {
   display:inline-flex;align-items:center;gap:18px;padding:13px 21px;border-radius:8px;
   background:linear-gradient(115deg,var(--light),#ffac51);color:var(--ink);
@@ -134,12 +163,12 @@ dialog::backdrop {background:#090705d1}
 .article blockquote {border-left:3px solid var(--copper);margin:0;padding-left:15px}
 
 @media (max-width:940px) {
+  .eyebrow {font-size:10px;gap:9px;letter-spacing:1.7px;top:5%}
+  .eyebrow svg {width:36px}
   .grid {grid-template-columns:1fr 1fr}
   .metrics strong {font-size:16px}
-  .hero section {padding:46px 4.5%}
   .actions {gap:15px;font-size:14px}
   .cta {padding:11px 14px;gap:10px}
-  .hero p {max-width:52%}
   .panel {gap:3%;grid-template-columns:1fr 1fr;padding:25px 3.5%}
   .choices button {padding:7px 8px;font-size:12px}
 }
@@ -147,7 +176,6 @@ dialog::backdrop {background:#090705d1}
   .actions {gap:12px;font-size:13px}
   .actions svg {width:14px;height:14px}
   .cta {padding:11px 12px;gap:7px}
-  .hero p {max-width:48%}
 }
 @media (max-width:760px) {
   .brand {font-size:0;gap:0}
@@ -160,14 +188,13 @@ dialog::backdrop {background:#090705d1}
   .article {padding:10px 18px 22px}
   .article h1 {font-size:26px}
   .hero {border-radius:16px}
-  .hero section {padding:clamp(265px,92vw,485px) 6% 28px}
-  .portrait {width:100%;height:clamp(338px,117vw,595px);object-position:50% 15%}
-  .hero::before {bottom:auto;height:clamp(339px,117vw + 1px,596px);background:linear-gradient(0deg,var(--surface) 1%,#171310f5 9%,#1713107d 24%,transparent 45%)}
-  .eyebrow {font-size:10px;gap:10px;letter-spacing:1.9px}
-  .eyebrow svg {width:43px}
-  .hero h1 {font-size:clamp(37px,11.4vw,64px);margin:9px 0 10px}
-  .role {gap:.47em;font-size:clamp(13px,3.6vw,18px)}
-  .hero p {max-width:480px;font-size:15px;margin:15px 0 22px;line-height:1.5}
+  .scene {padding-top:36%;padding-bottom:25px}
+  .portrait {object-position:center top}
+  .eyebrow {font-size:clamp(8px,1.5cqw,10px);letter-spacing:1px}
+  .eyebrow svg {width:5cqw}
+  .hero h1 {top:15cqw}
+  .role {gap:.47em;font-size:clamp(13px,4cqw,19px)}
+  .hero p {font-size:15px;margin:12px auto 20px;line-height:1.5}
   .actions {gap:14px;font-size:13px}
   .actions svg {width:14px;height:14px}
   .cta {gap:7px;padding:11px 13px}
@@ -176,6 +203,14 @@ dialog::backdrop {background:#090705d1}
   .bits {gap:3px}
   .choices button {flex:1;white-space:nowrap;padding:7px 4px}
   .metrics strong {font-size:17px}
+}
+@media (max-width:560px) {
+  .scene {padding-top:71%;padding-inline:3%}
+  .portrait {width:100%;left:0;height:min(100%,120cqw);mask-image:linear-gradient(black 58%,transparent)}
+  .scene::before {background:linear-gradient(transparent 38cqw,#120e0bd9 91cqw,#110e0c)}
+  .hero h1 {top:54cqw;font-size:12cqw;display:flex;gap:0;justify-content:center}
+  .eyebrow {left:5%;top:5cqw;font-size:8px;letter-spacing:1px;gap:5px}
+  .eyebrow svg {width:24px}
 }
 @media (max-width:500px) {
   .head {gap:6px;padding:12px}
@@ -214,7 +249,13 @@ dialog::backdrop {background:#090705d1}
   @keyframes appear {from {opacity:0}to {opacity:1}}
   .eyebrow svg path {stroke-dasharray:180;animation:pulse-draw 1.15s ease-out both}
   .portrait {animation:appear .7s ease-out both}
-  .hero h1,.role,.hero p,.actions {animation:rise .55s ease-out backwards}
+  @keyframes slide-in {
+    from {opacity:0;transform:translateX(var(--offset))}
+    to {opacity:1;transform:translateX(0)}
+  }
+  .hero h1 span {--offset:-.45em;animation:slide-in .64s cubic-bezier(.2,.75,.15,1) .09s backwards}
+  .hero h1 span:last-child {--offset:.45em}
+  .role,.hero p,.actions {animation:rise .55s ease-out backwards}
   .role {animation-delay:.1s}
   .hero p {animation-delay:.18s}
   .actions {animation-delay:.25s}
