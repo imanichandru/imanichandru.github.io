@@ -58,10 +58,10 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 .scene {
   position:relative;isolation:isolate;overflow:hidden;
   text-align:center;padding:30% 4% 36px;
-  background:radial-gradient(ellipse 65% 74% at 44% 30%,#623718 0%,#2d1e15 52%,#120f0d 100%);
+  background:radial-gradient(ellipse 65% 74% at 55% 30%,#623718 0%,#2d1e15 52%,#120f0d 100%);
 }
 .portrait {
-  position:absolute;z-index:-2;left:13.5%;top:0;width:56%;height:min(100%,69cqw);
+  position:absolute;z-index:-2;left:27.5%;top:0;width:56%;height:min(100%,69cqw);
   object-fit:cover;object-position:center 16%;
   mask-image:linear-gradient(90deg,transparent,#000 24% 76%,transparent);
 }
@@ -75,10 +75,10 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 }
 .eyebrow svg {width:54px;height:20px;color:var(--amber)}
 .hero h1 {
-  position:absolute;inset:11cqw 0 auto;
+  position:absolute;inset:13cqw 0 auto;
   margin:0;text-transform:uppercase;
-  display:grid;grid-template-columns:30.5% 47.5%;column-gap:22%;
-  font:900 9.25cqw/1 Montserrat,"Arial Black",Arial,sans-serif;
+  display:grid;grid-template-columns:44.5% 33.5%;column-gap:22%;
+  font:900 5.4cqw/1 Montserrat,"Arial Black",Arial,sans-serif;
   letter-spacing:-.018em;
   text-shadow:0 3px 22px #14090052;
 }
@@ -192,7 +192,7 @@ dialog::backdrop {background:#090705d1}
   .portrait {object-position:center top}
   .eyebrow {font-size:clamp(8px,1.5cqw,10px);letter-spacing:1px}
   .eyebrow svg {width:5cqw}
-  .hero h1 {top:15cqw}
+  .hero h1 {top:17cqw}
   .role {gap:.47em;font-size:clamp(13px,4cqw,19px)}
   .hero p {font-size:15px;margin:12px auto 20px;line-height:1.5}
   .actions {gap:14px;font-size:13px}
@@ -205,10 +205,10 @@ dialog::backdrop {background:#090705d1}
   .metrics strong {font-size:17px}
 }
 @media (max-width:560px) {
-  .scene {padding-top:71%;padding-inline:3%}
+  .scene {padding-top:80%;padding-inline:3%}
   .portrait {width:100%;left:0;height:min(100%,120cqw);mask-image:linear-gradient(black 58%,transparent)}
   .scene::before {background:linear-gradient(transparent 38cqw,#120e0bd9 91cqw,#110e0c)}
-  .hero h1 {top:54cqw;font-size:12cqw;display:flex;gap:0;justify-content:center}
+  .hero h1 {top:54cqw;font-size:11.5cqw;display:flex;flex-direction:column;align-items:center;gap:0}
   .eyebrow {left:5%;top:5cqw;font-size:8px;letter-spacing:1px;gap:5px}
   .eyebrow svg {width:24px}
 }
