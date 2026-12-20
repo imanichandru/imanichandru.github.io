@@ -53,7 +53,7 @@ nav a {text-transform:uppercase;letter-spacing:0;font-weight:500;font-size:clamp
 nav a,footer a {color:var(--text)}
 nav a:hover,footer a:hover {color:var(--light)}
 .contact-link svg {display:none}
-.brand {font-size:clamp(16px,1.35vw,19px);font-weight:700;display:flex;align-items:center;gap:10px;margin-right:auto;letter-spacing:-.025em}
+.brand {font:700 clamp(16px,1.35vw,19px) "DM Sans",Arial,sans-serif;text-transform:none;color:var(--cream);display:flex;align-items:center;gap:10px;margin-right:auto;letter-spacing:-.025em}
 .mark {width:32px;height:32px;padding:5px;background:#281d13;border:1px solid #7d512d;border-radius:9px;color:var(--amber);box-shadow:var(--glow)}
 p {line-height:1.62;margin:14px 0;color:var(--text);font-size:15px}
 h2 {font-size:27px;margin:0;letter-spacing:-.035em}
@@ -184,6 +184,33 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 .metrics strong {display:block;font:600 20px var(--mono)}
 .metrics span {color:var(--muted);font-size:12px}
 
+/* Professional experience */
+#experience {margin-top:36px;scroll-margin-top:24px}
+.timeline {
+  margin-top:18px;padding:0 3%;border:1px solid var(--edge);border-radius:16px;
+  background:linear-gradient(115deg,#211a14,var(--surface) 55%);
+}
+.job {
+  display:grid;grid-template-columns:32% 1fr;gap:4%;position:relative;
+  padding:28px 0 28px 25px;
+}
+.job + .job {border-top:1px solid var(--edge)}
+.job::before {content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:#785236}
+.job:first-child::before {top:36px}
+.job:last-child::before {bottom:auto;height:36px}
+.job::after {
+  content:"";position:absolute;left:0;top:32px;width:9px;height:9px;
+  background:var(--amber);border-radius:50%;box-shadow:0 0 10px #ffa442a1;
+}
+.job:last-child::after {background:var(--surface);box-shadow:inset 0 0 0 1px var(--copper)}
+.period {color:var(--amber);font:600 13px/17px var(--mono)}
+.job h3 {margin:10px 0 5px;font-size:21px;letter-spacing:-.03em}
+.job h3 span {color:var(--light);font:500 12px var(--mono);letter-spacing:0}
+.job p {margin:0;font-size:14px}
+.job ul {padding-left:1.1em;margin:0;color:#e3d9cd;font-size:15px;line-height:1.55}
+.job li + li {margin-top:9px}
+.job li::marker {color:var(--copper)}
+
 /* Projects */
 .bar {margin:36px 0 18px;flex-wrap:wrap;scroll-margin-top:24px}
 .tab {padding:8px 13px;border-radius:22px;letter-spacing:0}
@@ -259,6 +286,9 @@ dialog::backdrop {background:#090705d1}
 }
 @media (max-width:760px) {
   .brand {font-size:0;gap:0}
+  .timeline {padding:0 5%}
+  .job {grid-template-columns:1fr;gap:14px;padding-left:20px}
+  .job ul {font-size:14px}
   .resume {padding:.7em}
   .bar {margin-top:26px}
   .tab {padding:8px 9px}
@@ -304,7 +334,12 @@ dialog::backdrop {background:#090705d1}
   .axis {font-size:16px}
   .ticks {font-size:14px}
 }
+@media (max-width:570px) {
+  .demo-link span {display:none}
+}
 @media (max-width:500px) {
+  .github-link {display:none}
+  #experience-title {font-size:23px}
   .contact-link {padding-block:10px}
   .contact-link span {display:none}
   .contact-link svg {display:block;color:var(--light)}

@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Manikandan Chandru’s RTL, design verification and FPGA projects. Explore DDR3 fault injection, APB UVM and Agilex 3 simulations.">
+<meta name="description" content="Manikandan Chandru’s experience as an RTL engineer, FPGA projects and verification work. Explore DDR3 fault injection, APB UVM and Agilex 3 simulations.">
 <link rel="canonical" href="https://imanichandru.github.io/">
 <meta name="theme-color" content="#0d0c0a">
 <link rel="icon" href="mark.svg">
 <title>Manikandan Chandru · Digital design portfolio</title>
 <link rel="preload" as="font" type="font/woff2" href="fonts/dmsans/latin.woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=e7fcffb122">
+<link rel="stylesheet" href="portfolio.css?v=28ef4ee676">
 </head><body>
 <nav aria-label="Main">
-  <div class="brand"><svg viewBox="0 0 24 24" class="mark" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4">
+  <a class="brand" href="https://github.com/imanichandru" aria-label="imanichandru on GitHub"><svg viewBox="0 0 24 24" class="mark" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4">
     <rect x="5" y="5" width="14" height="14" rx="2"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/>
     <path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/>
-  </svg>imanichandru</div>
-  <a href="https://github.com/imanichandru">GitHub</a>
-  <a href="#demo">DDR3 Demo</a>
+  </svg>imanichandru</a>
+  <a class="github-link" href="https://github.com/imanichandru">GitHub</a>
+  <a href="#experience">Experience</a>
+  <a href="#demo" class="demo-link">DDR3<span> Demo</span></a>
   <a href="#projects">Projects</a>
   <a class="contact-link" href="#contact" aria-label="Contact">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
@@ -106,6 +107,36 @@
     <div class="bits" id="bits"></div>
     <div id="caption"></div>
     <div class="metrics" id="metrics"></div>
+  </div>
+</section>
+
+<section id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">Professional experience</h2>
+  <div class="timeline">
+    <article class="job">
+      <header>
+        <div class="period"><time datetime="2024-02">Feb 2024</time> – Present</div>
+        <h3>RTL Engineer</h3>
+        <p>Pantech India Solutions Pvt. Ltd.<br>Chennai</p>
+      </header>
+      <ul>
+        <li>Built an AXI4-Lite AES accelerator for the Agilex 3 SoC and ran it under embedded Linux. The full SoC design achieved an Fmax of 175&nbsp;MHz.</li>
+        <li>Verified the accelerator at four clock ratios using SystemVerilog and a Python reference model. Each run completed about 90,000 checks with zero failures.</li>
+        <li>Designed an SPI-controlled EDO DRAM controller for MAX 10, verified it with seven self-checking testbenches and tested it on hardware with an ESP32.</li>
+        <li>Validated the MAX 10 FLK board’s 512 MB DDR3 memory, MIPI CSI camera and serial interfaces. Used Signal Tap to debug hardware issues.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header>
+        <div class="period"><time datetime="2023-06">Jun 2023</time> – <time datetime="2024-02">Feb 2024</time></div>
+        <h3>Trainee Engineer <span>Internship</span></h3>
+        <p>VLSI First<br>Bangalore</p>
+      </header>
+      <ul>
+        <li>Implemented APB, I2C and AXI-Lite blocks in Verilog and SystemVerilog.</li>
+        <li>Built a UVM testbench to verify the APB design.</li>
+      </ul>
+    </article>
   </div>
 </section>
 
