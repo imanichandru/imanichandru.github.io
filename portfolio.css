@@ -31,7 +31,7 @@ button {font:inherit;border:0;background:none}
 /* Navigation and cover share the edges of the drawing grid. */
 body {
   --grid:clamp(29px,3.125vw,44px);
-  --page:min(1200px,87.6%);
+  --page:min(1920px,92%);
   background:radial-gradient(ellipse 58% 520px at 9% 800px,#a85b1c29,transparent),
     radial-gradient(ellipse 60% 530px at 74% 150px,#9c592026,transparent),#0e0e0d;
   overflow-x:clip;
@@ -49,7 +49,7 @@ nav {
   background:#10100f;border-bottom:1px solid #493a29;padding-inline:calc((100% - var(--page))/2);
 }
 nav a,.mono,small,.tab,footer {font:600 12px var(--mono);letter-spacing:1px}
-nav a {text-transform:uppercase;letter-spacing:0;font-weight:500;font-size:clamp(12px,1.04vw,14px)}
+nav a {text-transform:uppercase;letter-spacing:0;font-weight:500;font-size:clamp(12px,1.04vw,16px)}
 nav a,footer a {color:var(--text)}
 nav a:hover,footer a:hover {color:var(--light)}
 .contact-link svg {display:none}
@@ -66,7 +66,7 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 .hero {container-type:inline-size}
 .scene {
   position:relative;isolation:isolate;
-  padding:10.5% 3.8% 3.1%;
+  padding:min(10.5%,142px) 3.8% min(3.1%,44px);
   background:radial-gradient(ellipse 58% 101% at 46% 26%,#76401d77,transparent 75%);
 }
 .frame {position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 1.3cqw);color:#eda456;overflow:visible;pointer-events:none;z-index:-1;border-inline:1px solid #cb8e572d}
@@ -83,12 +83,12 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
     radial-gradient(ellipse 28% 49% at 33% 72%,#0e0e0d9c,transparent);
 }
 .scene::after {
-  z-index:-2;top:0;right:-6%;width:36%;height:100%;
+  z-index:-2;top:0;right:-4%;width:36%;height:100%;
   background:url("board.svg") center top / contain no-repeat;opacity:.24;
 }
 .eyebrow,.online,.indicators span {
   display:flex;width:fit-content;align-items:center;gap:.6em;
-  font:500 clamp(11px,1.18cqw,14px)/1.2 var(--mono);text-transform:uppercase;
+  font:500 clamp(11px,1.18cqw,16px)/1.2 var(--mono);text-transform:uppercase;
   border:1px solid #b9824259;background:#ffad4515;
   color:var(--light);padding:.42em .9em;border-radius:30px;
 }
@@ -119,11 +119,11 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
     background-clip:text;color:transparent;
   }
 }
-.role {font-size:clamp(15px,1.72cqw,21px);font-weight:650;letter-spacing:-.01em;line-height:1.4;display:flex;gap:.57em;align-items:center;text-shadow:0 1px 8px #000}
+.role {font-size:clamp(15px,1.72cqw,26px);font-weight:650;letter-spacing:-.01em;line-height:1.4;display:flex;gap:.57em;align-items:center;text-shadow:0 1px 8px #000}
 .role i {width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px #ff982f}
-.hero p {font-size:clamp(13px,1.36cqw,17px);width:37%;margin:.95cqw 0 2.1cqw;line-height:1.5;color:#d3c9bd;text-shadow:0 1px 4px #000}
+.hero p {font-size:clamp(13px,1.36cqw,20px);width:37%;margin:.95cqw 0 2.1cqw;line-height:1.5;color:#d3c9bd;text-shadow:0 1px 4px #000}
 .actions,.skills {display:flex;gap:1.4cqw;align-items:center;flex-wrap:wrap}
-.actions {font-size:clamp(13px,1.36cqw,16px);font-weight:650}
+.actions {font-size:clamp(13px,1.36cqw,18px);font-weight:650}
 .cta,.secondary,.resume,#replay,.skills a {
   display:inline-flex;align-items:center;justify-content:center;gap:.6em;
   padding:.61em 1.02em;border:1px solid #ffedcf38;border-radius:8px;
@@ -140,7 +140,7 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 .cta:hover,.resume:hover {color:#211405;box-shadow:0 0 24px #ffae4170;background:#ffb453}
 .secondary:hover,.skills a:hover,#replay:hover {border-color:var(--copper);color:var(--light)}
 .skills {gap:.85cqw;margin-top:1.95cqw}
-.skills a {font-size:clamp(11px,1.07cqw,13px);padding:.37em .72em;color:#ddd1c2;border-color:#f5dcba28;border-radius:6px;background:#ffffff0e}
+.skills a {font-size:clamp(11px,1.07cqw,15px);padding:.37em .72em;color:#ddd1c2;border-color:#f5dcba28;border-radius:6px;background:#ffffff0e}
 /* The two instruments share a surface and keep their controls outside the plots. */
 .trace,.panel {
   border:1px solid #f4d8ad30;border-radius:16px;
@@ -150,12 +150,12 @@ h2 {font-size:27px;margin:0;letter-spacing:-.035em}
 }
 .trace {font:13px/1.4 var(--mono)}
 .trace figcaption {border-right:1px solid #e7bf8333;padding:6px 6% 3px 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-#trace-title,.panel .mono {font:500 clamp(12px,1.05vw,14px)/1.4 var(--mono);letter-spacing:0;color:#ffb656;text-transform:uppercase}
+#trace-title,.panel .mono {font:500 clamp(12px,1.05vw,17px)/1.4 var(--mono);letter-spacing:0;color:#ffb656;text-transform:uppercase}
 .indicators {display:flex;gap:.8cqw;flex-wrap:wrap;margin:1.4cqw 0 2.1cqw;max-width:32cqw}
-.indicators span {font-size:clamp(10px,1.03cqw,12px);padding:.38em .8em;background:#ffffff0b;color:#eddfca;border-color:#f4d8ad30}
+.indicators span {font-size:clamp(10px,1.03cqw,14px);padding:.38em .8em;background:#ffffff0b;color:#eddfca;border-color:#f4d8ad30}
 .indicators span:first-child {color:#ffb95c;background:#c5822326;border-color:#eead5459}
 #phase {color:#90dc9f;background:#5d9e5126;border-color:#79cf7545;min-width:7.8em;justify-content:center}
-#replay {gap:7px;padding:6px 10px;border-radius:7px;font:500 clamp(12px,1.04vw,14px) "DM Sans",sans-serif}
+#replay {gap:7px;padding:6px 10px;border-radius:7px;font:500 clamp(12px,1.04vw,16px) "DM Sans",sans-serif}
 #replay svg {width:15px;height:15px}
 .timing {display:block;width:100%;overflow:visible}
 .axis {font:500 13px var(--mono);fill:#fff5e7}
@@ -272,7 +272,6 @@ dialog::backdrop {background:#090705d1}
   .ticks {font-size:13px}
 }
 @media (max-width:850px) {
-  body {--page:92%}
   .scene::after {right:-3%}
   nav {gap:15px}
   .scene {padding:9% 3.8% 4%}
