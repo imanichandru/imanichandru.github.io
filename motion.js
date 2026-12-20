@@ -24,9 +24,10 @@
       title.textContent = phases[index][0];
       note.textContent = phases[index][1];
     }
-    sweep.setAttribute('width', 80 * cycles);
+    // The plot begins just before T0 and extends beyond T4.
+    sweep.setAttribute('width', cycles === 4 ? 458 : 32 + 100 * cycles);
     // Leave the marker at the rising edge that completed the write.
-    cursor.setAttribute('transform', 'translate(' + (80 + 80 * Math.min(3, cycles)) + ' 0)');
+    cursor.setAttribute('transform', 'translate(' + (92 + 100 * Math.min(3, cycles)) + ' 0)');
     clockDot.setAttribute('cy', cycles < 3 && cycles % 1 >= 0.5 ? 19 : 5);
   }
 

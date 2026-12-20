@@ -1,0 +1,26 @@
+<svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#f2bc7b" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="pins" stroke-width="3" d="M-24-32v-7m7 7v-7m7 7v-7m7 7v-7m7 7v-7m7 7v-7m7 7v-7m7 7v-7"/>
+    <g id="chip">
+      <rect x="-32" y="-32" width="64" height="64" rx="5" fill="#281f17" stroke-width="1.8"/>
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+    </g>
+    <circle id="via" r="2.2" fill="#221b14"/>
+    <g id="run">
+      <path d="M-39-24h-50l-21-21h-44m115 28h-62l-10-10h-33m105 17h-65l-12-12h-24m101 19h-76m76 7h-55l-28 28h-16m99-21h-51l-29 29h-49m129-22h-48l-29 29h-28m105-22h-45l-7 7"/>
+      <use href="#via" x="-154" y="-45"/><use href="#via" x="-144" y="-27"/><use href="#via" x="-115" y="-3"/>
+      <use href="#via" x="-138" y="32"/><use href="#via" x="-168" y="40"/><use href="#via" x="-144" y="47"/>
+    </g>
+  </defs>
+  <g transform="translate(181 114)">
+    <g opacity=".62">
+      <use href="#run"/><use href="#run" transform="scale(-1 1)"/>
+      <path d="M-24-39v-40l-32-32v-30m39 102v-47l-29-29m36 76v-45m7 45v-69m7 69v-54l24-24m-17 78v-43l44-44m-37 87v-39l40-40m-33 79v-30l46-46"/>
+      <path d="M-24 39v86l-46 46v27m53-159v94l-40 40v38m47-172v103l-31 31v30m38-164v117l-18 18v21m25-156v107l15 15v44m-8-166v93l17 17v65m-10-175v82l24 24v47m-17-153v79l50 50v14"/>
+      <use href="#via" x="-70" y="198"/><use href="#via" x="-57" y="211"/><use href="#via" x="-41" y="203"/>
+      <use href="#via" x="-21" y="195"/><use href="#via" x="19" y="205"/><use href="#via" x="28" y="214"/>
+      <use href="#via" x="42" y="192"/><use href="#via" x="75" y="182"/>
+    </g>
+    <use href="#chip"/><use href="#chip" transform="translate(-120 153) scale(.51)"/>
+  </g>
+</svg>
